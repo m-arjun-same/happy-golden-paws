@@ -141,9 +141,12 @@ a{color:inherit}
 /* Stills */
 .stills{padding:0 var(--rail-edge) var(--space-section);max-width:calc(var(--layout-max) + var(--rail-pad)*2);margin:0 auto}
 .section-label{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:var(--ls-display);font-size:clamp(1.4rem,2.6vw,2.6rem);text-align:center;margin-bottom:var(--space-md)}
-.stills__big{width:100%;max-height:75vh;object-fit:cover;border-radius:var(--r-lg)}
+.stills__big{width:100%;max-height:75vh;object-fit:cover;border-radius:var(--r-lg);transition:opacity .35s var(--ease-out)}
+.stills__big.is-fading{opacity:0}
 .stills__strip{display:flex;gap:var(--gutter);margin-top:var(--gutter);overflow:hidden}
-.stills__strip img{flex:1;min-width:0;height:6rem;object-fit:cover;border-radius:var(--r-sm)}
+.stills__thumb{flex:1;min-width:0;height:6rem;object-fit:cover;border-radius:var(--r-sm);cursor:pointer;opacity:.55;transition:opacity .3s,outline-color .3s;outline:3px solid transparent;outline-offset:-3px}
+.stills__thumb:hover{opacity:.85}
+.stills__thumb.is-active{opacity:1;outline-color:var(--ink)}
 
 /* Moments — fan over heading */
 .moments{padding:0 var(--rail-edge) var(--space-section);max-width:calc(var(--layout-max) + var(--rail-pad)*2);margin:0 auto;position:relative}

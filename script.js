@@ -52,6 +52,22 @@ const vio = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .05 });
 document.querySelectorAll('video').forEach(v => { v.dataset.wantPlay = '1'; vio.observe(v); });
 
+// Stills gallery: tap a thumbnail to switch the big photo (auto-advances too)
+const sBig = document.getElementById('stillsBig'), sThumbs = [...document.querySelectorAll('.stills__thumb')];
+let sIdx = 0, sTimer;
+function setStill(i) {
+  sIdx = (i + sThumbs.length) % sThumbs.length;
+  const src = sThumbs[sIdx].getAttribute('src');
+  if (sBig.getAttribute('src') !== src) {
+    sBig.classList.add('is-fading');
+    setTimeout(() => { sBig.src = src; sBig.onload = () => sBig.classList.remove('is-fading'); setTimeout(() => sBig.classList.remove('is-fading'), 350); }, 180);
+  }
+  sThumbs.forEach((t, k) => t.classList.toggle('is-active', k === sIdx));
+  clearInterval(sTimer); sTimer = setInterval(() => setStill(sIdx + 1), 4500);
+}
+sThumbs.forEach((t, k) => t.addEventListener('click', () => setStill(k)));
+if (sThumbs.length) setStill(0);
+
 // Quote carousel
 const quotes = [...document.querySelectorAll('.quotes__quote')], bar = document.getElementById('qBar');
 let qi = 0, timer;
