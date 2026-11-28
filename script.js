@@ -22,6 +22,17 @@ document.getElementById('servicesBtn').addEventListener('click', () => toggleShe
 scrim.addEventListener('click', () => toggleSheet(false));
 sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleSheet(false)));
 
+// Nav hide on scroll down / show on up + follow pill after hero
+const nav = document.getElementById('nav'), follow = document.getElementById('follow');
+let lastY = 0;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  nav.classList.toggle('hide', y > 140 && y > lastY);
+  follow.classList.toggle('show', y > innerHeight * .85);
+  lastY = y;
+}, { passive: true });
+document.getElementById('toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
 // Scroll reveals
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
