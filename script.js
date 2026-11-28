@@ -44,6 +44,13 @@ function wireVideo(vidId, btnId) {
 }
 wireVideo('heroVideo', 'heroVidBtn');
 wireVideo('reelVideo', 'reelVidBtn');
+// Pause videos off-screen so decoding never fights the scroll
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (v.dataset.wantPlay) v.play().catch(() => {}); }
+  else v.pause();
+}), { threshold: .05 });
+document.querySelectorAll('video').forEach(v => { v.dataset.wantPlay = '1'; vio.observe(v); });
 
 // Quote carousel
 const quotes = [...document.querySelectorAll('.quotes__quote')], bar = document.getElementById('qBar');
@@ -70,11 +77,12 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   let lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.5 });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
+    addEventListener('load', () => ScrollTrigger.refresh());
   }
   // Anchor links ride Lenis
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
