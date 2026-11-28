@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -17,7 +17,6 @@
   <div class="preloader__paw">🐾</div>
 </div>
 
-<!-- Nav: logo left, tagline centre, links right — hides on scroll down (Cuetone hv2-nav) -->
 <header class="nav" id="nav">
   <a class="nav__logo" href="#top">Happy Golden Paws</a>
   <p class="nav__tag">Happy Golden Paws is a doorstep pet grooming &amp; spa: <a href="https://wa.me/918754992969" target="_blank" rel="noopener">book now</a></p>
@@ -32,31 +31,33 @@
 <div class="sheet-scrim" id="scrim"></div>
 <div class="sheet" id="sheet" aria-hidden="true">
   <ul class="sheet__list">
-    <li class="sheet__row" style="--i:0"><a class="sheet__link" href="#services"><span class="sheet__word">Bathing</span><span class="sheet__thumb"><img src="assets/work1.jpg" alt=""></span><span class="sheet__word">&amp; Spa</span></a></li>
-    <li class="sheet__row" style="--i:1"><a class="sheet__link" href="#services"><span class="sheet__word">Coat</span><span class="sheet__thumb"><img src="assets/work2.jpg" alt=""></span><span class="sheet__word">Trimming</span></a></li>
-    <li class="sheet__row" style="--i:2"><a class="sheet__link" href="#services"><span class="sheet__word">Hygiene</span><span class="sheet__thumb"><img src="assets/work3.jpg" alt=""></span><span class="sheet__word">Care</span></a></li>
-    <li class="sheet__row" style="--i:3"><a class="sheet__link" href="#moments"><span class="sheet__word">Pet</span><span class="sheet__thumb"><img src="assets/work6.jpg" alt=""></span><span class="sheet__word">Boarding</span></a></li>
+    <li class="sheet__row" style="--i:0"><a class="sheet__link" href="#services"><span class="sheet__word">Bathing</span><span class="sheet__thumb"><img src="assets/pic-bath.jpg" alt=""></span><span class="sheet__word">&amp; Spa</span></a></li>
+    <li class="sheet__row" style="--i:1"><a class="sheet__link" href="#services"><span class="sheet__word">Coat</span><span class="sheet__thumb"><img src="assets/pic-cut.jpg" alt=""></span><span class="sheet__word">Trimming</span></a></li>
+    <li class="sheet__row" style="--i:2"><a class="sheet__link" href="#services"><span class="sheet__word">Hygiene</span><span class="sheet__thumb"><img src="assets/pic-nail.jpg" alt=""></span><span class="sheet__word">Care</span></a></li>
+    <li class="sheet__row" style="--i:3"><a class="sheet__link" href="#moments"><span class="sheet__word">Pet</span><span class="sheet__thumb"><img src="assets/pic-board.jpg" alt=""></span><span class="sheet__word">Boarding</span></a></li>
   </ul>
 </div>
 
-<!-- Follow pill, fixed bottom-left after hero -->
-<div class="follow" id="follow">Follow <span>|</span> <a href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener">Instagram</a> <a href="https://wa.me/918754992969" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="follow" id="follow">Book <span>|</span> <a href="https://wa.me/918754992969" target="_blank" rel="noopener">WhatsApp</a> <a href="tel:+918754992969">Call</a></div>
 
 <main id="top">
 
-  <!-- Hero: sticker collage + one-line wordmark with thumb inside -->
+  <!-- Hero: sticker collage + HAPPY [autoplay video] PAWS -->
   <section class="hero">
     <div class="hero__stickers" aria-hidden="true">
-      <img class="stk" style="--x:6%;--y:8%;--r:-8deg;--w:15rem" src="assets/work1.jpg" alt="">
-      <img class="stk" style="--x:30%;--y:2%;--r:6deg;--w:12rem" src="assets/work3.jpg" alt="">
-      <img class="stk" style="--x:52%;--y:10%;--r:-5deg;--w:16rem" src="assets/work4.jpg" alt="">
-      <img class="stk" style="--x:74%;--y:4%;--r:9deg;--w:13rem" src="assets/work5.jpg" alt="">
-      <img class="stk" style="--x:18%;--y:44%;--r:5deg;--w:13rem" src="assets/work6.jpg" alt="">
-      <img class="stk" style="--x:62%;--y:42%;--r:-9deg;--w:14rem" src="assets/work2.jpg" alt="">
+      <img class="stk" data-depth="30" style="--x:6%;--y:8%;--r:-8deg;--w:15rem" src="assets/pic-gold.jpg" alt="">
+      <img class="stk" data-depth="-20" style="--x:30%;--y:2%;--r:6deg;--w:12rem" src="assets/pic-cat.jpg" alt="">
+      <img class="stk" data-depth="45" style="--x:52%;--y:10%;--r:-5deg;--w:16rem" src="assets/pic-bath.jpg" alt="">
+      <img class="stk" data-depth="-35" style="--x:74%;--y:4%;--r:9deg;--w:13rem" src="assets/pic-cut.jpg" alt="">
+      <img class="stk" data-depth="25" style="--x:18%;--y:44%;--r:5deg;--w:13rem" src="assets/pic-board.jpg" alt="">
+      <img class="stk" data-depth="-45" style="--x:62%;--y:42%;--r:-9deg;--w:14rem" src="assets/pic-day.jpg" alt="">
     </div>
     <h1 class="hero__word" aria-label="Happy Paws">
       <span class="hw">Happy</span>
-      <span class="hero__thumb"><img src="assets/work1.jpg" alt=""><span class="play">▶</span></span>
+      <span class="hero__thumb">
+        <video id="heroVideo" src="assets/hero-video.mp4" autoplay muted loop playsinline poster="assets/pic-bath.jpg"></video>
+        <button class="vidbtn" id="heroVidBtn" type="button" aria-label="Pause video">❚❚</button>
+      </span>
       <span class="hw">Paws</span>
     </h1>
     <p class="hero__scroll">(Scroll ↓)</p>
@@ -64,14 +65,17 @@
 
   <!-- Showreel -->
   <section class="reel reveal">
-    <div class="reel__box"><img src="assets/work3.jpg" alt="Happy Golden Paws grooming — dogs in a grooming tub"><span class="play play--big">▶</span></div>
+    <div class="reel__box">
+      <video id="reelVideo" src="assets/hero-video.mp4" muted loop playsinline poster="assets/pic-bath.jpg"></video>
+      <button class="vidbtn vidbtn--big" id="reelVidBtn" type="button" aria-label="Play video">▶</button>
+    </div>
   </section>
 
   <!-- Intro -->
   <section class="intro">
     <p class="intro__big reveal">Good grooming isn't always easy at home. We bring <span class="u-pride">gentle hands, trust and care</span> to every pet, and work we're proud to share with North Chennai.</p>
     <figure class="intro__side reveal">
-      <img src="assets/work5.jpg" alt="Happy Golden Paws grooming package from ₹999">
+      <img src="assets/pic-gold.jpg" alt="Happy golden retriever after grooming">
       <figcaption>Our grooming — a little taste of the care we bring to your door. <span class="u-grad"></span></figcaption>
     </figure>
   </section>
@@ -89,27 +93,27 @@
     </ul>
   </section>
 
-  <!-- Selected work -->
+  <!-- Selected care -->
   <section class="work" id="work">
     <div class="work__head reveal"><span>Doorstep · Puzhal</span><h2>Selected care</h2><span>Package from ₹999</span></div>
     <div class="work__arch" aria-hidden="true">
       <div class="work__strip">
-        <img src="assets/work1.jpg" alt=""><img src="assets/work2.jpg" alt=""><img src="assets/work3.jpg" alt=""><img src="assets/work4.jpg" alt=""><img src="assets/work5.jpg" alt=""><img src="assets/work6.jpg" alt=""><img src="assets/work1.jpg" alt=""><img src="assets/work3.jpg" alt="">
+        <img src="assets/pic-bath.jpg" alt=""><img src="assets/pic-cut.jpg" alt=""><img src="assets/pic-cat.jpg" alt=""><img src="assets/pic-nail.jpg" alt=""><img src="assets/pic-day.jpg" alt=""><img src="assets/pic-board.jpg" alt=""><img src="assets/pic-bath.jpg" alt=""><img src="assets/pic-cat.jpg" alt="">
       </div>
     </div>
     <div class="work__grid">
-      <a class="work__item work__item--full reveal" href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/work1.jpg" alt="Happy Golden Paws — dog being towel dried"><figcaption><span class="work__handle">happygoldenpaws.69</span><span class="work__title">Clean Groomed &amp; Happier Pets</span><span class="work__tags">#bathing #blowdrying</span><span class="work__view">View post</span></figcaption></figure></a>
-      <a class="work__item work__item--wide reveal" href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/work2.jpg" alt="Doorstep grooming and spa poster"><figcaption><span class="work__handle">happygoldenpaws.69</span><span class="work__title">Doorstep Grooming &amp; Spa</span><span class="work__tags">#doorstep #spa</span><span class="work__view">View post</span></figcaption></figure></a>
-      <a class="work__item work__item--narrow reveal" href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/work3.jpg" alt="Dogs in a grooming tub"><figcaption><span class="work__handle">happygoldenpaws.69</span><span class="work__title">Healthy Happy Pets Always</span><span class="work__tags">#grooming #spa</span><span class="work__view">View post</span></figcaption></figure></a>
-      <a class="work__item work__item--narrow reveal" href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/work4.jpg" alt="Golden retriever and cat poster"><figcaption><span class="work__handle">happygoldenpaws.69</span><span class="work__title">Life with Pets</span><span class="work__tags">#dogs #cats</span><span class="work__view">View post</span></figcaption></figure></a>
-      <a class="work__item work__item--wide reveal" href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/work5.jpg" alt="Grooming package from ₹999 poster"><figcaption><span class="work__handle">happygoldenpaws.69</span><span class="work__title">Grooming Package · From ₹999</span><span class="work__tags">#package #nailclipping #tickandflea</span><span class="work__view">View post</span></figcaption></figure></a>
-      <a class="work__item work__item--full reveal" href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/work6.jpg" alt="Pet boarding — dog in a safe kennel"><figcaption><span class="work__handle">happygoldenpaws.69</span><span class="work__title">Pet Boarding · Safe &amp; Comfortable Stay</span><span class="work__tags">#boarding #stay</span><span class="work__view">View post</span></figcaption></figure></a>
+      <a class="work__item work__item--full reveal" href="https://wa.me/918754992969?text=Hi%20Happy%20Golden%20Paws%2C%20I%20want%20Bathing%20%26%20Blow-drying" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/pic-bath.jpg" alt="Dog being bathed and groomed"><figcaption><span class="work__handle">Doorstep · At your home</span><span class="work__title">Bathing &amp; Blow-drying</span><span class="work__tags">#bathing #spa</span><span class="work__view">Book this care</span></figcaption></figure></a>
+      <a class="work__item work__item--wide reveal" href="https://wa.me/918754992969?text=Hi%20Happy%20Golden%20Paws%2C%20I%20want%20Coat%20Trimming%20%26%20Grooming" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/pic-cut.jpg" alt="Poodle getting a coat trim"><figcaption><span class="work__handle">Doorstep · At your home</span><span class="work__title">Coat Trimming &amp; Grooming</span><span class="work__tags">#haircut #trimming</span><span class="work__view">Book this care</span></figcaption></figure></a>
+      <a class="work__item work__item--narrow reveal" href="https://wa.me/918754992969?text=Hi%20Happy%20Golden%20Paws%2C%20I%20want%20Cat%20Grooming%20%26%20Hygiene%20Care" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/pic-cat.jpg" alt="Cat being groomed"><figcaption><span class="work__handle">Dogs &amp; Cats</span><span class="work__title">Cat Grooming &amp; Hygiene</span><span class="work__tags">#cats #hygiene</span><span class="work__view">Book this care</span></figcaption></figure></a>
+      <a class="work__item work__item--narrow reveal" href="https://wa.me/918754992969?text=Hi%20Happy%20Golden%20Paws%2C%20I%20want%20Nail%20Clipping%20%26%20Tick%20%26%20Flea%20Care" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/pic-nail.jpg" alt="Dog nail clipping close-up"><figcaption><span class="work__handle">Add-on care</span><span class="work__title">Nail Clipping &amp; Flea Care</span><span class="work__tags">#nails #tickandflea</span><span class="work__view">Book this care</span></figcaption></figure></a>
+      <a class="work__item work__item--wide reveal" href="https://wa.me/918754992969?text=Hi%20Happy%20Golden%20Paws%2C%20I%20want%20Pet%20Boarding" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/pic-day.jpg" alt="Dogs playing together at boarding"><figcaption><span class="work__handle">Boarding · Puzhal</span><span class="work__title">Play, Rest &amp; Supervised Care</span><span class="work__tags">#boarding #play</span><span class="work__view">Book boarding</span></figcaption></figure></a>
+      <a class="work__item work__item--full reveal" href="https://wa.me/918754992969?text=Hi%20Happy%20Golden%20Paws%2C%20I%20want%20Pet%20Boarding" target="_blank" rel="noopener"><figure class="work__card"><img src="assets/pic-board.jpg" alt="Happy dog staying at boarding"><figcaption><span class="work__handle">Boarding · Puzhal</span><span class="work__title">Pet Boarding · Safe &amp; Comfortable Stay</span><span class="work__tags">#boarding #stay</span><span class="work__view">Book boarding</span></figcaption></figure></a>
     </div>
-    <a class="work__all reveal" href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener">See all on Instagram</a>
+    <a class="work__all reveal" href="https://wa.me/918754992969" target="_blank" rel="noopener">Book on WhatsApp</a>
   </section>
 
   <!-- Quotes -->
-  <section class="quotes" aria-label="From Happy Golden Paws">
+  <section class="quotes" aria-label="Happy Golden Paws promise">
     <ul class="areas reveal" aria-label="Service areas">
       <li>Puzhal</li><li>Madhavaram</li><li>Kolathur</li><li>Red Hills</li><li>North Chennai</li>
     </ul>
@@ -117,7 +121,7 @@
       <blockquote class="quotes__quote is-active">Clean Groomed &amp; Happier Pets</blockquote>
       <blockquote class="quotes__quote">Healthy Happy Pets Always</blockquote>
       <blockquote class="quotes__quote">Give Your Pet a Fresh &amp; Happy Day!</blockquote>
-      <p class="quotes__name">Happy Golden Paws <span class="quotes__role">— their own words, from their posts</span></p>
+      <p class="quotes__name">Happy Golden Paws <span class="quotes__role">— Life with Pets</span></p>
     </div>
     <div class="quotes__nav">
       <button class="quotes__arrow" id="qPrev" type="button" aria-label="Previous">←</button>
@@ -129,18 +133,18 @@
   <!-- A few stills -->
   <section class="stills">
     <h2 class="section-label reveal">A few stills</h2>
-    <img class="stills__big reveal" src="assets/work2.jpg" alt="Doorstep pet grooming and spa by Happy Golden Paws">
+    <img class="stills__big reveal" src="assets/pic-spa.jpg" alt="Dog enjoying a spa bath">
     <div class="stills__strip reveal" aria-hidden="true">
-      <img src="assets/work1.jpg" alt=""><img src="assets/work3.jpg" alt=""><img src="assets/work4.jpg" alt=""><img src="assets/work5.jpg" alt=""><img src="assets/work6.jpg" alt="">
+      <img src="assets/pic-bath.jpg" alt=""><img src="assets/pic-cat.jpg" alt=""><img src="assets/pic-gold.jpg" alt=""><img src="assets/pic-nail.jpg" alt=""><img src="assets/pic-day.jpg" alt="">
     </div>
   </section>
 
-  <!-- Proud moments: fan over heading -->
+  <!-- Proud moments -->
   <section class="moments" id="moments">
     <div class="moments__fan reveal" aria-hidden="true">
-      <img class="fan fan--l" src="assets/work4.jpg" alt="">
-      <img class="fan fan--c" src="assets/work6.jpg" alt="">
-      <img class="fan fan--r" src="assets/work3.jpg" alt="">
+      <img class="fan fan--l" src="assets/pic-gold.jpg" alt="">
+      <img class="fan fan--c" src="assets/pic-board.jpg" alt="">
+      <img class="fan fan--r" src="assets/pic-day.jpg" alt="">
     </div>
     <h2 class="moments__title reveal">Proud moments <em>well earned</em></h2>
     <p class="moments__count reveal">2026 · 01 / 04 — Pet Boarding — Safe, comfortable &amp; caring stay</p>
@@ -154,7 +158,6 @@
 
 </main>
 
-<!-- Footer: white, 5 columns, rainbow rule, giant wordmark -->
 <footer class="foot">
   <div class="foot__cols reveal">
     <div class="foot__col">
@@ -165,14 +168,17 @@
     </div>
     <div class="foot__col"><p class="foot__h">Services</p><p>Bathing &amp; Spa</p><p>Coat Trimming</p><p>Hygiene Care</p><p>Spa Add-ons</p><p>Nail &amp; Flea Care</p><p>Pet Boarding</p></div>
     <div class="foot__col"><p class="foot__h">Visit</p><p><a href="#work">Care</a></p><p><a href="#services">Services</a></p><p><a href="#moments">Boarding</a></p><p><a href="https://wa.me/918754992969" target="_blank" rel="noopener">Book</a></p></div>
-    <div class="foot__col"><p class="foot__h">Follow</p><p><a href="https://www.instagram.com/happygoldenpaws.69/" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://wa.me/918754992969" target="_blank" rel="noopener">WhatsApp</a></p></div>
+    <div class="foot__col"><p class="foot__h">Contact</p><p><a href="https://wa.me/918754992969" target="_blank" rel="noopener">WhatsApp</a></p><p><a href="tel:+918754992969">Call</a></p><p><a href="mailto:leeanm2969@gmail.com">Email</a></p></div>
     <div class="foot__col"><p class="foot__h">Doorstep</p><p>Safe &amp; secure kennels</p><p>Clean &amp; hygienic</p><p>Supervised care</p></div>
   </div>
   <div class="pride" aria-hidden="true"></div>
   <div class="foot__legal"><span>© 2026 Happy Golden Paws</span><span>Life with Pets</span><button class="foot__top" id="toTop" type="button">Back to top ↑</button></div>
-  <div class="foot__big" aria-hidden="true"><span>Clean groomed</span><span class="foot__strip"><img src="assets/work1.jpg" alt=""></span><span>&amp; happier pets</span></div>
+  <div class="foot__big" aria-hidden="true"><span>Clean groomed</span><span class="foot__strip"><img src="assets/pic-gold.jpg" alt=""></span><span>&amp; happier pets</span></div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

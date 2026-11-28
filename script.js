@@ -1,50 +1,112 @@
-// Ponytail: vanilla only — preloader counter, sheet, reveals, quote carousel. No dependencies.
+// Preloader counter
 const pct = document.getElementById('pct'), pre = document.getElementById('preloader');
 let n = 0;
 const tick = setInterval(() => {
   n = Math.min(100, n + Math.ceil(Math.random() * 14));
   pct.textContent = n + '%';
-  if (n >= 100) {
-    clearInterval(tick);
-    setTimeout(() => { pre.classList.add('done'); document.body.classList.add('loaded'); setTimeout(() => pre.remove(), 900); }, 250);
-  }
-}, 90);
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pre.remove(); document.body.classList.add('loaded'); clearInterval(tick); }
+  if (n >= 100) { clearInterval(tick); setTimeout(() => pre.classList.add('done'), 250); }
+}, 110);
 
 // Services sheet
-const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'), caret = document.getElementById('caret');
-const toggleSheet = force => {
-  const open = force !== undefined ? force : !sheet.classList.contains('is-open');
-  sheet.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open); caret.classList.toggle('is-open', open);
-  sheet.setAttribute('aria-hidden', String(!open));
-};
-document.getElementById('servicesBtn').addEventListener('click', () => toggleSheet());
-scrim.addEventListener('click', () => toggleSheet(false));
-sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleSheet(false)));
+const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim'),
+      btn = document.getElementById('servicesBtn'), caret = document.getElementById('caret');
+let open = false;
+function setSheet(v) {
+  open = v;
+  sheet.classList.toggle('is-open', v); scrim.classList.toggle('is-open', v);
+  caret.classList.toggle('is-open', v);
+  sheet.setAttribute('aria-hidden', String(!v));
+  document.body.style.overflow = v ? 'hidden' : '';
+}
+btn.addEventListener('click', () => setSheet(!open));
+scrim.addEventListener('click', () => setSheet(false));
+sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setSheet(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setSheet(false); });
 
-// Nav hide on scroll down / show on up + follow pill after hero
+// Nav hide on scroll down / show on scroll up + Follow pill
 const nav = document.getElementById('nav'), follow = document.getElementById('follow');
 let lastY = 0;
 addEventListener('scroll', () => {
   const y = scrollY;
-  nav.classList.toggle('hide', y > 140 && y > lastY);
-  follow.classList.toggle('show', y > innerHeight * .85);
+  nav.classList.toggle('is-hidden', y > 140 && y > lastY);
+  follow.classList.toggle('is-on', y > innerHeight * 0.7);
   lastY = y;
 }, { passive: true });
-document.getElementById('toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
-// Scroll reveals
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// Videos: hero autoplays; both have play/pause buttons
+function wireVideo(vidId, btnId) {
+  const v = document.getElementById(vidId), b = document.getElementById(btnId);
+  if (!v || !b) return;
+  const sync = () => { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+  b.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+  v.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+}
+wireVideo('heroVideo', 'heroVidBtn');
+wireVideo('reelVideo', 'reelVidBtn');
 
-// Quote carousel with progress bar (Cuetone quotes)
+// Quote carousel
 const quotes = [...document.querySelectorAll('.quotes__quote')], bar = document.getElementById('qBar');
-let qi = 0, qStart = performance.now(); const QMS = 5000;
-const show = i => { qi = (i + quotes.length) % quotes.length; quotes.forEach((q, k) => q.classList.toggle('is-active', k === qi)); qStart = performance.now(); };
-document.getElementById('qNext').addEventListener('click', () => show(qi + 1));
+let qi = 0, timer;
+function show(i) {
+  qi = (i + quotes.length) % quotes.length;
+  quotes.forEach((q, k) => q.classList.toggle('is-active', k === qi));
+  bar.style.transition = 'none'; bar.style.width = '0%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bar.style.transition = 'width 6s linear'; bar.style.width = '100%';
+  }));
+  clearInterval(timer); timer = setInterval(() => show(qi + 1), 6000);
+}
 document.getElementById('qPrev').addEventListener('click', () => show(qi - 1));
-(function loop(now) {
-  const p = Math.min(1, (now - qStart) / QMS); bar.style.width = p * 100 + '%';
-  if (p >= 1) show(qi + 1);
-  requestAnimationFrame(loop);
-})(performance.now());
+document.getElementById('qNext').addEventListener('click', () => show(qi + 1));
+show(0);
+
+document.getElementById('toTop').addEventListener('click', () =>
+  window.__lenis ? window.__lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Motion: Lenis smooth scroll + GSAP ScrollTrigger section transitions.
+// If the CDN is unreachable the page still works — nothing is hidden by CSS.
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  // Anchor links ride Lenis
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -70 }); }
+  }));
+  // Hero entrance: stickers pop, word rises
+  gsap.from('.stk', { scale: .4, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .9 });
+  gsap.from('.hw', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .8 });
+  gsap.from('.hero__thumb', { scaleX: 0, duration: 1.1, ease: 'expo.out', delay: 1 });
+  // Sticker parallax while scrolling away
+  document.querySelectorAll('.stk').forEach(el => {
+    gsap.to(el, { y: Number(el.dataset.depth || 20), ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  });
+  // Section-to-section reveals
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.from(el, { y: 56, opacity: 0, duration: 1.05, ease: 'expo.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+  // Services rows sweep in one by one
+  gsap.from('.services__list li', { x: -60, opacity: 0, duration: .9, ease: 'expo.out', stagger: .09,
+    scrollTrigger: { trigger: '.services__list', start: 'top 80%' } });
+  // Work cards rise with a stagger
+  gsap.from('.work__item', { y: 90, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12,
+    scrollTrigger: { trigger: '.work__grid', start: 'top 85%' } });
+  // Moments fan opens
+  gsap.from('.fan--l', { rotate: 0, x: 60, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.moments', start: 'top 75%' } });
+  gsap.from('.fan--r', { rotate: 0, x: -60, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.moments', start: 'top 75%' } });
+  // Stills strip drifts sideways with scroll
+  gsap.to('.stills__strip', { xPercent: -6, ease: 'none',
+    scrollTrigger: { trigger: '.stills', start: 'top bottom', end: 'bottom top', scrub: true } });
+}
